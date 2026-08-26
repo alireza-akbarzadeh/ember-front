@@ -30,6 +30,7 @@ export function Riders() {
           fill
           sizes="100vw"
           loading="lazy"
+          unoptimized
           className="object-cover"
         />
       </motion.div>

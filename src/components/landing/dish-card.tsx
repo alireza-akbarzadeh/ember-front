@@ -16,6 +16,7 @@ export function DishCard({ dish, delay }: { dish: Dish; delay: number }) {
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
             loading="lazy"
+            unoptimized
             className="object-cover transition-transform duration-700 group-hover:scale-110"
           />
           <div className="veil absolute inset-0" />

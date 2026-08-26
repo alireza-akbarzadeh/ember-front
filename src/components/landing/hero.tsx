@@ -105,6 +105,7 @@ export function Hero() {
               width={1200}
               height={1200}
               priority
+              unoptimized
               className="size-full object-cover"
             />
           </div>

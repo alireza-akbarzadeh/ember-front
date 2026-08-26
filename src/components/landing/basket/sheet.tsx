@@ -30,6 +30,7 @@ export function BasketSheet() {
                 alt={item.name}
                 width={64}
                 height={64}
+                unoptimized
                 className="size-16 shrink-0 rounded-2xl object-cover"
               />
               <div className="min-w-0 flex-1">
