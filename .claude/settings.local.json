@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/alirezaakbarzadeh/.claude/plugins/**)",
+      "Bash(python3 -c \"import json;d=json.load\\(open\\('skills-lock.json'\\)\\);print\\(len\\(d['skills']\\),'skills locked:'\\);[print\\(' -',k\\) for k in d['skills']]\")",
+      "Bash(git check-ignore *)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "claude-flow"
+  ]
+}

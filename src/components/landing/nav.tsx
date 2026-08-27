@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Flame } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,20 @@ export function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/*
+            A plain link, not a session-aware chip. Reading `cookies()` here
+            would opt the whole marketing page out of static prerendering, and
+            this is the page a cold visitor lands on. `/login` already sends an
+            already-signed-in visitor onward, so one link is correct in both
+            states.
+          */}
+          <Link
+            href="/login"
+            className="tap hidden text-sm font-medium tracking-wide text-muted-foreground uppercase transition-colors hover:text-foreground sm:block"
+          >
+            Sign in
+          </Link>
+
           <Button
             asChild
             variant="ember"
