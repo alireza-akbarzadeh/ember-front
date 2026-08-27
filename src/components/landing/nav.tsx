@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Flame } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileNav } from "@/components/landing/mobile-nav";
 
 const links = [
@@ -46,6 +47,11 @@ export function Nav() {
           >
             Sign in
           </Link>
+
+          {/* Hidden on the narrowest screens, where the row is already the
+              wordmark, a CTA and the menu button — the sheet carries it there
+              instead, so the control exists at every width. */}
+          <ThemeToggle className="hidden size-10 sm:grid" />
 
           <Button
             asChild

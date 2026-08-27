@@ -35,15 +35,24 @@ export function Riders() {
         />
       </motion.div>
       <div className="veil absolute inset-0" />
-      <div className="absolute inset-0 bg-background/40" />
-      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-20">
+      {/*
+        A fixed dark scrim and fixed light type, in both themes. This section is
+        a full-bleed night photograph — the one surface on the page whose
+        background does not change when the theme does, so text coloured from
+        `--foreground` would flip to near-black over a night street.
+      */}
+      <div className="absolute inset-0 bg-[oklch(0.12_0.02_40/0.45)]" />
+      <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-6 pb-20 text-white">
         <h2 className="max-w-2xl text-[clamp(2.6rem,6.5vw,5.5rem)]">
           <RevealWords text="1,200 riders who know every shortcut" />
         </h2>
         <Reveal delay={0.15} className="mt-6 flex flex-wrap gap-10">
           {highlights.map((item) => (
             <div key={item.label} className="flex items-center gap-3">
-              <item.icon className="size-5 text-ember" aria-hidden="true" />
+              {/* Pinned to the dark theme's ember for the same reason as the
+                  scrim above: `text-ember` deepens to carry cream, and a burnt
+                  brown icon disappears into a night street. */}
+              <item.icon className="size-5 text-[oklch(0.68_0.19_38)]" aria-hidden="true" />
               <p className="max-w-56 text-sm">{item.label}</p>
             </div>
           ))}

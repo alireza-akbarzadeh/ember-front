@@ -18,8 +18,9 @@ export function RegisterForm({ next }: { next?: string }) {
   // Everything except the passwords survives a failed attempt — see LoginForm.
   const [values, setValues] = useState({ fullName: "", email: "", phone: "" });
 
-  const set = (key: keyof typeof values) => (event: { target: { value: string } }) =>
-    setValues((current) => ({ ...current, [key]: event.target.value }));
+  const set =
+    (key: keyof typeof values) => (event: { target: { value: string } }) =>
+      setValues((current) => ({ ...current, [key]: event.target.value }));
 
   const failed = state?.ok === false;
   const fields = failed ? state.fields : undefined;
@@ -27,39 +28,39 @@ export function RegisterForm({ next }: { next?: string }) {
   return (
     <form action={formAction} className="space-y-5" noValidate>
       {next ? <input type="hidden" name="next" value={next} /> : null}
-
-      <Field
-        name="fullName"
-        label="Full Name"
-        icon={<User />}
-        value={values.fullName}
-        onChange={set("fullName")}
-        errors={fields?.fullName}
-        placeholder="Enter your full name"
-        autoComplete="name"
-        autoCapitalize="words"
-        enterKeyHint="next"
-        required
-      />
-
-      <Field
-        name="email"
-        label="Email"
-        type="email"
-        icon={<Mail />}
-        value={values.email}
-        onChange={set("email")}
-        errors={fields?.email}
-        placeholder="Enter your email"
-        inputMode="email"
-        autoComplete="email"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="next"
-        required
-      />
-
+      <div className="grid grid-cols-1 md:grid-cols-2 space-x-2">
+        <Field
+          name="fullName"
+          label="Full Name"
+          icon={<User />}
+          value={values.fullName}
+          onChange={set("fullName")}
+          errors={fields?.fullName}
+          placeholder="Enter your full name"
+          autoComplete="name"
+          autoCapitalize="words"
+          enterKeyHint="next"
+          required
+        />
+        <Field
+          name="email"
+          label="Email"
+          type="email"
+          icon={<Mail />}
+          value={values.email}
+          onChange={set("email")}
+          errors={fields?.email}
+          placeholder="Enter your email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="next"
+          required
+        />
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 space-x-2">
       <PasswordField
         name="password"
         label="Password"
@@ -82,6 +83,7 @@ export function RegisterForm({ next }: { next?: string }) {
         enterKeyHint="next"
         required
       />
+      </div>
 
       <Field
         name="phone"
@@ -104,7 +106,10 @@ export function RegisterForm({ next }: { next?: string }) {
           Terms &amp; Conditions
         </Link>{" "}
         and{" "}
-        <Link href="/privacy" className="font-medium text-ember hover:underline">
+        <Link
+          href="/privacy"
+          className="font-medium text-ember hover:underline"
+        >
           Privacy Policy
         </Link>
       </CheckBox>

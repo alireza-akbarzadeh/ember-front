@@ -1,5 +1,3 @@
-import { Apple } from "lucide-react";
-
 /**
  * Google and Apple sign-in.
  *
@@ -25,7 +23,7 @@ export function SocialRow() {
 
       <div className="grid grid-cols-2 gap-3">
         <ProviderButton label="Google" icon={<GoogleMark />} />
-        <ProviderButton label="Apple" icon={<Apple className="size-5" aria-hidden="true" />} />
+        <ProviderButton label="Apple" icon={<AppleMark />} />
       </div>
 
       <p id="social-status" className="text-center text-xs text-muted-foreground">
@@ -49,6 +47,21 @@ function ProviderButton({ label, icon }: { label: string; icon: React.ReactNode 
       {icon}
       {label}
     </button>
+  );
+}
+
+/**
+ * Apple's mark, in `currentColor` so it inverts with the theme.
+ *
+ * Drawn here rather than taken from lucide: lucide's `Apple` is a piece of
+ * fruit with a leaf, which on a food-delivery sign-in screen reads as a
+ * produce category rather than a sign-in provider.
+ */
+function AppleMark() {
+  return (
+    <svg className="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.05 12.66c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.15-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.46-1.73 3-.44 7.45 1.25 9.89.82 1.19 1.8 2.53 3.09 2.48 1.24-.05 1.71-.8 3.21-.8s1.92.8 3.24.78c1.34-.03 2.18-1.21 3-2.41.94-1.38 1.33-2.72 1.35-2.79-.03-.01-2.59-1-2.62-3.93M14.6 4.6c.68-.83 1.14-1.98 1.02-3.13-.98.04-2.17.65-2.88 1.48-.63.73-1.19 1.9-1.04 3.02 1.1.09 2.22-.56 2.9-1.37" />
+    </svg>
   );
 }
 

@@ -38,6 +38,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
   --color-ember: var(--ember);
   --color-ember-deep: var(--ember-deep);
   --color-amber: var(--amber);
@@ -51,32 +52,78 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * The theme, for the whole document.
+ *
+ * Three declarations, in this order, because each has to beat the last:
+ *
+ *   1. `:root`                              — light, the default
+ *   2. `@media (prefers-color-scheme:dark)` — dark, when the OS asks and the
+ *                                             visitor has not chosen otherwise
+ *   3. `html[data-theme]`                   — an explicit choice, which wins
+ *                                             in both directions
+ *
+ * Every token is defined in (1). The later blocks only *re*define, so no colour
+ * has its single definition inside a conditional and nothing falls back to
+ * transparent.
+ *
+ * These live on `:root` rather than a wrapper element so one switch drives the
+ * marketing page, the auth screens and the signed-in app together. A visitor
+ * who sets light and then walks from the landing page into sign-in should not
+ * cross a seam.
+ */
 :root {
-  --background: oklch(0.14 0.014 50);
-  --foreground: oklch(0.97 0.006 60);
-  --surface: oklch(0.19 0.016 50);
+  --background: oklch(0.972 0.012 62);
+  --foreground: oklch(0.24 0.014 48);
+  --surface: oklch(0.995 0.004 80);
+  /* The ground a lifted card sits on: one step *away* from the page, so the
+   * card reads as raised in either theme rather than only in light. */
+  --canvas: oklch(0.94 0.018 62);
+  --card-shadow: 0 30px 70px -32px oklch(0.5 0.12 45 / 0.3);
+  --shadow-deep: 0 24px 50px -24px oklch(0.4 0.06 45 / 0.28);
   --card: var(--surface);
   --card-foreground: var(--foreground);
   --popover: var(--surface);
   --popover-foreground: var(--foreground);
 
-  --ember: oklch(0.68 0.19 38);
-  --ember-deep: oklch(0.52 0.18 24);
-  --amber: oklch(0.8 0.15 75);
-  --lime: oklch(0.86 0.17 128);
+  /*
+   * The brand accents, deepened for cream.
+   *
+   * The dark theme's ember is a bright tangerine that reads beautifully on
+   * near-black and fails on paper: 2.8:1 as link text and 3.0:1 under the white
+   * label of its own primary button. These are the same hues taken down in
+   * lightness until both jobs clear 4.5:1 — burnt coal rather than safety
+   * orange, which is arguably the more literal reading of "ember" anyway.
+   *
+   * `--ember-deep` follows it down, or the button gradient would run backwards
+   * from dark to light. Amber ends the price gradient and fills the rating
+   * star; lime labels free delivery, so it is real text and needs the text bar,
+   * not the 3:1 non-text one.
+   */
+  --ember: oklch(0.56 0.158 46);
+  --ember-deep: oklch(0.5 0.165 36);
+  --amber: oklch(0.55 0.116 75);
+  --lime: oklch(0.52 0.144 132);
 
   --primary: var(--ember);
-  --primary-foreground: oklch(0.12 0.02 30);
+  --primary-foreground: oklch(0.995 0.004 80);
   --secondary: var(--surface);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.24 0.016 50);
-  --muted-foreground: oklch(0.72 0.02 55);
-  --accent: oklch(0.24 0.016 50);
+  --muted: oklch(0.945 0.012 62);
+  /* 0.55 lands on exactly 4.50:1 against the page and 4.45:1 against the
+   * canvas — a rounding error away from failing. Down a step for the margin. */
+  --muted-foreground: oklch(0.52 0.022 52);
+  --accent: oklch(0.945 0.012 62);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.65 0.2 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 12%);
+  --destructive: oklch(0.55 0.2 27);
+  --border: oklch(0.9 0.012 62);
+  --input: oklch(0.9 0.012 62);
   --ring: var(--ember);
+
+  --dune-from: oklch(0.88 0.075 64 / 0.8);
+  --dune-to: oklch(0.74 0.16 48 / 0.92);
+  --blush: oklch(0.93 0.05 60);
+  --plate-ring: oklch(0.995 0.004 80);
 
   --chart-1: var(--ember);
   --chart-2: var(--amber);
@@ -94,6 +141,62 @@
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ember);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    --background: oklch(0.14 0.014 50);
+    --foreground: oklch(0.97 0.006 60);
+    --surface: oklch(0.19 0.016 50);
+    --canvas: oklch(0.105 0.012 50);
+    --card-shadow: 0 30px 70px -30px oklch(0 0 0 / 0.7);
+    --shadow-deep: 0 30px 60px -25px oklch(0 0 0 / 0.55);
+
+    --ember: oklch(0.68 0.19 38);
+    --ember-deep: oklch(0.52 0.18 24);
+    --amber: oklch(0.8 0.15 75);
+    --lime: oklch(0.86 0.17 128);
+    --primary-foreground: oklch(0.12 0.02 30);
+
+    --muted: oklch(0.24 0.016 50);
+    --muted-foreground: oklch(0.72 0.02 55);
+    --accent: oklch(0.24 0.016 50);
+    --destructive: oklch(0.65 0.2 25);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 14%);
+
+    --dune-from: oklch(0.42 0.11 40 / 0.5);
+    --dune-to: oklch(0.55 0.17 36 / 0.7);
+    --blush: oklch(0.38 0.11 42);
+    --plate-ring: oklch(0.22 0.018 50);
+  }
+}
+
+html[data-theme="dark"] {
+  --background: oklch(0.14 0.014 50);
+  --foreground: oklch(0.97 0.006 60);
+  --surface: oklch(0.19 0.016 50);
+  --canvas: oklch(0.105 0.012 50);
+  --card-shadow: 0 30px 70px -30px oklch(0 0 0 / 0.7);
+  --shadow-deep: 0 30px 60px -25px oklch(0 0 0 / 0.55);
+
+  --ember: oklch(0.68 0.19 38);
+  --ember-deep: oklch(0.52 0.18 24);
+  --amber: oklch(0.8 0.15 75);
+  --lime: oklch(0.86 0.17 128);
+  --primary-foreground: oklch(0.12 0.02 30);
+
+  --muted: oklch(0.24 0.016 50);
+  --muted-foreground: oklch(0.72 0.02 55);
+  --accent: oklch(0.24 0.016 50);
+  --destructive: oklch(0.65 0.2 25);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+
+  --dune-from: oklch(0.42 0.11 40 / 0.5);
+  --dune-to: oklch(0.55 0.17 36 / 0.7);
+  --blush: oklch(0.38 0.11 42);
+  --plate-ring: oklch(0.22 0.018 50);
 }
 
 @layer base {
@@ -129,8 +232,17 @@
   box-shadow: 0 20px 45px -20px oklch(0.52 0.18 24 / 0.55);
 }
 
+/* Themed: the near-black drop under a card on the dark site is a dirty smear
+ * under the same card on cream, so light mode gets a warmer, shallower one. */
 @utility shadow-deep {
-  box-shadow: 0 30px 60px -25px oklch(0 0 0 / 0.55);
+  box-shadow: var(--shadow-deep);
+}
+
+/* The lift under a card sitting on the canvas. Themed, because a shadow tuned
+ * for cream is invisible on near-black and one tuned for near-black is a smear
+ * on cream. */
+@utility shadow-card {
+  box-shadow: var(--card-shadow);
 }
 
 @utility veil {
@@ -146,134 +258,65 @@
 }
 
 /*
- * Auth screens: a themed surface that works light and dark.
+ * The auth canvas.
  *
- * Scoped to a wrapper rather than `:root` so the marketing site keeps its
- * fixed dark treatment. Three declarations, in this order, because each has to
- * beat the last:
- *
- *   1. `.auth-theme`                       — light, the default
- *   2. `@media (prefers-color-scheme:dark)` — dark, when the OS asks and the
- *                                             user has not chosen otherwise
- *   3. `[data-theme]`                       — an explicit choice, which wins
- *                                             in both directions
- *
- * Every token is defined in (1). The later blocks only *re*define, so no
- * colour has its single definition inside a conditional and nothing falls
- * back to transparent.
+ * All this marks now is "an auth screen is on the page" — the colour tokens
+ * themselves live on `:root` and reach here by inheritance like everywhere
+ * else. The class earns its keep for the `body:has()` rule below.
  */
-.auth-theme {
-  --background: oklch(0.972 0.012 62);
-  --foreground: oklch(0.24 0.014 48);
-  --surface: oklch(0.995 0.004 80);
-  --card: var(--surface);
-  --card-foreground: var(--foreground);
-
-  /* A touch more orange and a touch lighter than the brand ember, which goes
-   * muddy against cream. Same family, tuned for the ground it sits on. */
-  --ember: oklch(0.685 0.185 46);
-  --ember-deep: oklch(0.63 0.19 38);
-
-  --primary: var(--ember);
-  --primary-foreground: oklch(0.995 0.004 80);
-  --muted: oklch(0.945 0.012 62);
-  --muted-foreground: oklch(0.55 0.022 52);
-  --accent: oklch(0.945 0.012 62);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.9 0.012 62);
-  --input: oklch(0.9 0.012 62);
-  --ring: var(--ember);
-
-  --dune-from: oklch(0.88 0.075 64 / 0.8);
-  --dune-to: oklch(0.74 0.16 48 / 0.92);
-  --blush: oklch(0.93 0.05 60);
-  --plate-ring: oklch(0.995 0.004 80);
-
-  background-color: var(--background);
+.theme-surface {
+  background-color: var(--canvas);
   color: var(--foreground);
 }
 
-@media (prefers-color-scheme: dark) {
-  .auth-theme:not([data-theme="light"]) {
-    --background: oklch(0.14 0.014 50);
-    --foreground: oklch(0.97 0.006 60);
-    --surface: oklch(0.19 0.016 50);
-
-    --ember: oklch(0.68 0.19 38);
-    --ember-deep: oklch(0.52 0.18 24);
-    --primary-foreground: oklch(0.12 0.02 30);
-
-    --muted: oklch(0.24 0.016 50);
-    --muted-foreground: oklch(0.72 0.02 55);
-    --accent: oklch(0.24 0.016 50);
-    --destructive: oklch(0.65 0.2 25);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 14%);
-
-    --dune-from: oklch(0.42 0.11 40 / 0.5);
-    --dune-to: oklch(0.55 0.17 36 / 0.7);
-    --blush: oklch(0.38 0.11 42);
-    --plate-ring: oklch(0.22 0.018 50);
-  }
-}
-
-.auth-theme[data-theme="dark"] {
-  --background: oklch(0.14 0.014 50);
-  --foreground: oklch(0.97 0.006 60);
-  --surface: oklch(0.19 0.016 50);
-
-  --ember: oklch(0.68 0.19 38);
-  --ember-deep: oklch(0.52 0.18 24);
-  --primary-foreground: oklch(0.12 0.02 30);
-
-  --muted: oklch(0.24 0.016 50);
-  --muted-foreground: oklch(0.72 0.02 55);
-  --accent: oklch(0.24 0.016 50);
-  --destructive: oklch(0.65 0.2 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-
-  --dune-from: oklch(0.42 0.11 40 / 0.5);
-  --dune-to: oklch(0.55 0.17 36 / 0.7);
-  --blush: oklch(0.38 0.11 42);
-  --plate-ring: oklch(0.22 0.018 50);
-}
-
 /*
- * Theme-dependent visibility, following exactly the same cascade as the tokens
- * above.
+ * Theme-dependent visibility, on the same cascade as the tokens above.
  *
  * Tailwind's `dark:` variant keys off `prefers-color-scheme` alone, so it
  * cannot see the `data-theme` override and the toggle icon would end up
  * contradicting the page. These two classes are resolved by CSS before first
  * paint, which also means no wrong-icon flash while React hydrates.
  */
-.auth-theme .when-dark {
+.when-dark {
   display: none;
 }
 
 @media (prefers-color-scheme: dark) {
-  .auth-theme:not([data-theme="light"]) .when-light {
+  html:not([data-theme="light"]) .when-light {
     display: none;
   }
-  .auth-theme:not([data-theme="light"]) .when-dark {
+  html:not([data-theme="light"]) .when-dark {
     display: block;
   }
 }
 
-.auth-theme[data-theme="dark"] .when-light {
+html[data-theme="dark"] .when-light {
   display: none;
 }
-.auth-theme[data-theme="dark"] .when-dark {
+html[data-theme="dark"] .when-dark {
   display: block;
 }
 
-.auth-theme[data-theme="light"] .when-light {
+html[data-theme="light"] .when-light {
   display: block;
 }
-.auth-theme[data-theme="light"] .when-dark {
+html[data-theme="light"] .when-dark {
   display: none;
+}
+
+/*
+ * Overscroll colour for the auth screens.
+ *
+ * An iOS rubber-band bounce reveals the *document* background, not the
+ * wrapper's, so without this an auth screen flashes the app background at the
+ * top of every over-scroll instead of its own canvas. That single detail is
+ * the difference between "a web page" and "an app".
+ *
+ * One rule rather than four now that the tokens are global: `--canvas` is
+ * declared on `:root`, so body inherits the value the current theme resolved.
+ */
+body:has(.theme-surface) {
+  background-color: var(--canvas);
 }
 
 /* The peach dune across the bottom of the reference screens. Built from a

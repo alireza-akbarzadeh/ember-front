@@ -3,7 +3,11 @@
     "allow": [
       "Read(//Users/alirezaakbarzadeh/.claude/plugins/**)",
       "Bash(python3 -c \"import json;d=json.load\\(open\\('skills-lock.json'\\)\\);print\\(len\\(d['skills']\\),'skills locked:'\\);[print\\(' -',k\\) for k in d['skills']]\")",
-      "Bash(git check-ignore *)"
+      "Bash(git check-ignore *)",
+      "Bash(curl -sL --max-time 30 https://ui-ux-pro-max-skill.nextlevelbuilder.io/ -o /private/tmp/claude-501/-Users-alirezaakbarzadeh-workdir-Hit-Food-ember-front/ee823034-1f75-4ee9-b35b-6fbaa703ed48/scratchpad/uiux.html -w \"HTTP %{http_code}  size=%{size_download}\\\\n\")",
+      "Bash(grep -oiE '\\(github\\\\.com|npmjs\\\\.com|npx [^<\"]*|skills add [^<\"]*|git clone [^<\"]*\\)[^<\"]{0,80}' /private/tmp/claude-501/-Users-alirezaakbarzadeh-workdir-Hit-Food-ember-front/ee823034-1f75-4ee9-b35b-6fbaa703ed48/scratchpad/uiux.html)",
+      "Bash(gh api *)",
+      "Bash(grep -oE '\"[^\"]{20,200}\"' bundle.js)"
     ]
   },
   "enableAllProjectMcpServers": true,

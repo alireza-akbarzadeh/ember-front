@@ -4,9 +4,12 @@
   "cwd": "/Users/alirezaakbarzadeh/workdir/Hit/Food/ember-front",
   "context": {},
   "metrics": {
-    "edits": 20,
+    "edits": 76,
     "commands": 0,
     "tasks": 0,
     "errors": 0
-  }
+  },
+  "restoredAt": "2026-08-27T16:29:23.015Z",
+  "endedAt": "2026-08-27T16:56:30.960Z",
+  "duration": 2938783
 }

@@ -23,8 +23,22 @@ import {
  * Never treat reaching a page as proof of access; the data layer re-checks.
  */
 
-/** Route prefixes that are pointless without a session. */
-const PROTECTED_PREFIXES = ["/account", "/orders", "/checkout"] as const;
+/**
+ * Route prefixes that are pointless without a session.
+ *
+ * `/home` is on the list because every catalogue endpoint on the backend is
+ * behind the JWT guard — an anonymous visitor would get a shell full of 401s
+ * rather than a browsable menu.
+ */
+const PROTECTED_PREFIXES = [
+  "/home",
+  "/account",
+  "/orders",
+  "/cart",
+  "/checkout",
+  "/restaurants",
+  "/favorites",
+] as const;
 
 const LOGIN_PATH = "/login";
 

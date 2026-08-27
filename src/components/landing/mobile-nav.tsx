@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Menu } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   Sheet,
   SheetClose,
@@ -47,6 +48,14 @@ export function MobileNav({ links }: { links: NavLink[] }) {
               Sign in
             </Link>
           </SheetClose>
+
+          {/* Deliberately not wrapped in SheetClose: switching theme is
+              something you want to *see*, and closing the sheet on the tap
+              would hide the change you just asked for. */}
+          <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
+            <span className="text-sm font-medium text-muted-foreground">Appearance</span>
+            <ThemeToggle />
+          </div>
         </nav>
       </SheetContent>
     </Sheet>

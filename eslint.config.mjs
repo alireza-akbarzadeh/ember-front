@@ -12,7 +12,23 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Agent skills installed by `npx skills add`. Third-party source we do not
+    // maintain, and it drowned the report for our own files.
+    ".agents/**",
+    ".claude/**",
   ]),
+  {
+    rules: {
+      // A leading underscore is the convention for a binding that exists only
+      // to be discarded — `const { secret: _secret, ...rest } = payload` is the
+      // clearest way to strip a field, and flagging it trains people to stop
+      // doing it.
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;

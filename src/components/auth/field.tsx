@@ -81,7 +81,12 @@ export function Field({
           aria-describedby={describedBy}
           // 16px exactly. Below that iOS Safari zooms the viewport on focus
           // and never zooms back out.
-          className="text-nozoom h-full min-w-0 flex-1 border-0 bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground/70"
+          //
+          // The scroll margins are for the software keyboard: when it opens,
+          // the browser scrolls the focused input just far enough to clear it,
+          // which leaves the hint and the error line underneath hidden behind
+          // the keys. Six rems of bottom margin brings them up with the field.
+          className="text-nozoom h-full min-w-0 flex-1 scroll-mt-6 scroll-mb-24 border-0 bg-transparent p-0 text-foreground outline-none placeholder:text-muted-foreground/70"
         />
 
         {action}

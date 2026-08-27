@@ -72,6 +72,23 @@ export interface RegisterInput {
 }
 
 // ---------------------------------------------------------------------------
+// Addresses
+// ---------------------------------------------------------------------------
+
+export interface Address {
+  id: string;
+  /** User-chosen, e.g. "Home", "Office". */
+  label: string;
+  line1: string;
+  line2: string | null;
+  city: string;
+  postalCode: string | null;
+  latitude: number;
+  longitude: number;
+  isDefault: boolean;
+}
+
+// ---------------------------------------------------------------------------
 // Restaurants & menus
 // ---------------------------------------------------------------------------
 
